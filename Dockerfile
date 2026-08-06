@@ -90,6 +90,9 @@ RUN    apk -qq update \
 COPY additional-variables.conf.tmpl /etc/confd/templates/additional-variables.conf.tmpl
 COPY additional-variables.conf.toml /etc/confd/conf.d/additional-variables.conf.toml
 
+COPY php-settings.conf.tmpl /etc/confd/templates/php-settings.conf.tmpl
+COPY php-settings.conf.toml /etc/confd/conf.d/php-settings.conf.toml
+
 ENV \
     DRUPAL_DEFAULT_TURNSTILE_PROTECT_KEY=NONE \
     DRUPAL_DEFAULT_DOI_PASSWORD=NONE \
