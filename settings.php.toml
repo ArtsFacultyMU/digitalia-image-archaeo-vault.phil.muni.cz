@@ -1,7 +1,7 @@
 [template]
 src = "settings.php.tmpl"
 dest = "/var/www/drupal/web/sites/default/settings.php"
-uid = nginx
-gid = nginx
+uid = 100
+gid = 101
 mode = "0444"
 keys = [ "/" ]
