@@ -286,7 +286,6 @@ $databases = [];
  *   $settings['hash_salt'] = file_get_contents('/home/example/salt.txt');
  * @endcode
  */
-$settings['hash_salt'] = 't5wGt5DCjfHbn87VOZZP0joEon-85O__dYDVBVGEkjnZ_n66SOGqT7xmAXLj0MEF2ZMUHq9g8w';
 
 /**
  * Deployment identifier.
@@ -892,5 +891,17 @@ $settings['migrate_node_migrate_type_classic'] = FALSE;
 # if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
 #   include $app_root . '/' . $site_path . '/settings.local.php';
 # }
+#"{{ getenv "DRUPAL_DEFAULT_" }}"
+$settings['hash_salt'] = "{{ getenv "DRUPAL_DEFAULT_HASH_SALT" }}";
 $settings['config_sync_directory'] = "{{ getenv "DRUPAL_DEFAULT_CONFIGDIR" }}";
-
+$databases['default']['default'] = array (
+  'database' => "{{ getenv "DB_NAME" }}",
+  'username' => "{{ getenv "DB_USER" }}",
+  'password' => "{{ getenv "DB_PASSWORD" }}",
+  'prefix' => '',
+  'host' => "{{ getenv "DB_POSTGRESQL_HOST" }}",
+  'port' => "{{ getenv "DB_POSTGRESQL_PORT" }}",
+  'driver' => 'pgsql',
+  'namespace' => 'Drupal\\pgsql\\Driver\\Database\\pgsql',
+  'autoload' => 'core/modules/pgsql/src/Driver/Database/pgsql/',
+);
