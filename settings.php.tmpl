@@ -905,3 +905,12 @@ $databases['default']['default'] = array (
   'namespace' => 'Drupal\\pgsql\\Driver\\Database\\pgsql',
   'autoload' => 'core/modules/pgsql/src/Driver/Database/pgsql/',
 );
+
+$settings['flysystem'] = [
+  'fedora' => [
+    'driver' => 'fedora',
+    'config' => [
+      'root' => 'http://fcrepo:8080/fcrepo/rest/',
+    ],
+  ],
+];
