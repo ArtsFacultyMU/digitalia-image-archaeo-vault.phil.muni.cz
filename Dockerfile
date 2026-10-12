@@ -107,6 +107,6 @@ ENV \
     DRUPAL_DEFAULT_GEOCODER_USER_AGENT=NONE \
     DRUPAL_DEFAULT_GEOCODER_REFERER=NONE
 
-RUN   mv "/var/www/drupal" "/var/www/drupal.docker"
+#RUN   mv "/var/www/drupal" "/var/www/drupal.docker"
 
     #su nginx -s /bin/bash -c 'cd /var/www/drupal/web/sites/default/ && cat templated_settings.php | envsubst '${DRUPAL_DEFAULT_DB_HOST}${DRUPAL_DEFAULT_DB_PORT}${DRUPAL_DEFAULT_DB_USER}${DRUPAL_DEFAULT_DB_PASSWORD}' >> settings.php' \

@@ -49,7 +49,7 @@ if [ -f "/var/www/drupal/web/sites/default/settings.php" ]; then
 
 elif ! mountpoint -q "/var/www/drupal" ; then
   echo -e "\033[0;32mStarting Islandora inside Docker filesystem\033[0m"
-  ln -s "/var/www/drupal.docker" "/var/www/drupal"
+  ln -s "/var/www/drupal.docker/" "/var/www/drupal"
 else
   echo -e "\033[0;32mCreating Islandora\033[0m"
   cp -Ra "/var/www/drupal.docker" -T "/var/www/drupal"
