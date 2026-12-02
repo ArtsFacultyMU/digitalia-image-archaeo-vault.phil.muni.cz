@@ -34,7 +34,7 @@ COPY content/ /
 # Repo branch variables (tags can also be used)
 ARG BRANCH_GENERAL_THEME=v1.2.0
 ARG BRANCH_THEME=v1.0.1
-ARG BRANCH_CONF=v0.2.3
+ARG BRANCH_CONF=dev_proper-pipeline-test
 ARG BRANCH_PATCHES=v1.1.1
 ARG BRANCH_TOKEN=v1.1.0
 ARG BRANCH_GENERAL_INCLUDES=v1.1.0
