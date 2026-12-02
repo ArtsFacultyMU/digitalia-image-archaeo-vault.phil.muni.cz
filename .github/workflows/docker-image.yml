@@ -28,10 +28,14 @@ jobs:
           password: ${{ secrets.HARBOR_KEY }}
 
       -
+        name: Read version
+        run: export VERSION_TAG=$(cat VERSION)
+
+      -
         uses: docker/build-push-action@v7
         name: Build and push
         with:
-          tags: cerit.io/xadler/archaeo-vault-drupal:${{ inputs.tag }}
+          tags: cerit.io/xadler/archaeo-vault-drupal:${{ env.VERSION_TAG }}
           file: Dockerfile
           push: true
           #build-args: BRANCH_CONF=test
