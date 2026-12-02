@@ -24,13 +24,14 @@ jobs:
 
       -
         name: Load version tag
-        run: echo "VERSION_TAG=$(cat VERSION)-dev" >> "$GITHUB_ENV"
+        id: version_var
+        run: echo "VERSION_TAG=$(cat VERSION)-dev" >> "$GITHUB_OUTPUT"
 
       -
         uses: docker/build-push-action@v7
         name: Build and push
         with:
-          tags: cerit.io/xadler/archaeo-vault-drupal:$VERSION_TAG
+          tags: cerit.io/xadler/archaeo-vault-drupal:${{ steps.version_var.outputs.VERSION_TAG }}
           file: Dockerfile
           push: true
           #build-args: BRANCH_CONF=test
