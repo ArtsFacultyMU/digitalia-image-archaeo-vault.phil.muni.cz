@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to assign to built image"
+        default: "$(cat VERSION)"
+        required: true
 
 jobs:
 
@@ -26,7 +31,7 @@ jobs:
         uses: docker/build-push-action@v7
         name: Build and push
         with:
-          tags: cerit.io/xadler/archaeo-vault-drupal:git-action-test
+          tags: cerit.io/xadler/archaeo-vault-drupal:${{ inputs.tag }}
           file: Dockerfile
           push: true
           #build-args: BRANCH_CONF=test
