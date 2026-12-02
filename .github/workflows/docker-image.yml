@@ -23,15 +23,10 @@ jobs:
           password: ${{ secrets.HARBOR_KEY }}
 
       -
-        name: Load version tag
-        id: version_var
-        run: echo "VERSION_TAG=$(cat VERSION)-dev" >> "$GITHUB_OUTPUT"
-
-      -
         uses: docker/build-push-action@v7
         name: Build and push
         with:
-          tags: cerit.io/xadler/archaeo-vault-drupal:${{ steps.version_var.outputs.VERSION_TAG }}
+          tags: cerit.io/xadler/archaeo-vault-drupal:pr-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.ref }}
           file: Dockerfile
           push: true
           #build-args: BRANCH_CONF=test
