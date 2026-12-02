@@ -6,11 +6,6 @@ on:
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:
-    inputs:
-      tag:
-        description: "Tag to assign to built image"
-        default: "$(cat VERSION)"
-        required: true
 
 jobs:
 
@@ -28,14 +23,14 @@ jobs:
           password: ${{ secrets.HARBOR_KEY }}
 
       -
-        name: Read version
-        run: export VERSION_TAG=$(cat VERSION)
+        name: Load version tag
+        run: echo "VERSION_TAG=$(cat VERSION)-dev" >> "$GITHUB_ENV"
 
       -
         uses: docker/build-push-action@v7
         name: Build and push
         with:
-          tags: cerit.io/xadler/archaeo-vault-drupal:${{ env.VERSION_TAG }}
+          tags: cerit.io/xadler/archaeo-vault-drupal:$VERSION_TAG
           file: Dockerfile
           push: true
           #build-args: BRANCH_CONF=test
