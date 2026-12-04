@@ -1,6 +1,6 @@
 [template]
 src = "additional-variables.conf.tmpl"
-dest = "/etc/php83/php-fpm.d/additional-variables.conf"
+dest = "/etc/php84/php-fpm.d/additional-variables.conf"
 uid = 0
 gid = 0
 mode = "0644"
