@@ -1,5 +1,5 @@
 # Envars
-ARG VERSION=7.1.3
+ARG VERSION=7.1.4
 
 
 # Islandora Drupal
@@ -34,7 +34,7 @@ COPY content/ /
 # Repo branch variables (tags can also be used)
 ARG BRANCH_GENERAL_THEME=v1.2.0
 ARG BRANCH_THEME=v1.0.1
-ARG BRANCH_CONF=v0.2.5
+ARG BRANCH_CONF=v0.2.6
 ARG BRANCH_PATCHES=v1.1.1
 ARG BRANCH_TOKEN=v1.1.0
 ARG BRANCH_GENERAL_INCLUDES=v1.1.0
